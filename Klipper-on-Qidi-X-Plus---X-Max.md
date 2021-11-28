@@ -1,4 +1,4 @@
-# Klipper on Qidi X-Plus / X-Max
+# Introduction
 
 Links etc. where valid on 2021-11-17
 
