@@ -151,6 +151,8 @@ Currently you will have to flash klippers firmware via an ST-Link v2 (or similar
        GND     ------> GND
        3.3V    ------> 3V
     ```
+![alt text](https://media.discordapp.net/attachments/821928891491942451/838586897835622450/image0.jpg?width=1584&height=1265)
+
 * Settings in STM32CubeProg (see https://discord.com/channels/686160672211730511/821928891491942451/838635980272435221)  
   * Port: SWD
   * Frequency 8kHz): 4000
