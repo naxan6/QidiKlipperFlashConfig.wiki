@@ -35,6 +35,8 @@ Currently you will have to flash klippers firmware via an ST-Link v2 (or similar
 *why do I need  all this stuff?*
 *  **klipper** connects to the klipper-firmware-part on the mainboard
     https://github.com/Klipper3d/klipper
+   * **klipper-firmware**  
+     the klipper-fimrmware-part - has to be built matching for your printers chips
 
 *  **moonraker** connects to klipper and publishes functions via web
    apis
@@ -46,79 +48,82 @@ Currently you will have to flash klippers firmware via an ST-Link v2 (or similar
        https://github.com/fluidd-core/fluidd
        sidenote: I tried mainsail and prefer fluidd which is said to be a fork of mainsail
 
-*  connect the Raspberry Pi to the serial port on the Qidi X-Plus/X-Max
-   Mainboard (I used an USB to Serial Adapter:
-   rx->tx/tx->rx/ground->ground; the raspberries own contacts should
-   also work)
-*  *where to start?*
-  *  I for myself started with **prind** (docker compose based setup) on
-   an Raspberry Pi OS and altered it to my wishes
-   but there are many additional hurdles if you're not used to docker so
-   I would not recommend this to everybody...
+* **Raspberry Pi**  
+  * runs alle th stuff above  
+  * should be fast enough (it said it should be at least a Raspberry Pi 2b).
+  * connect the Raspberry Pi to the serial port on the Qidi X-Plus/X-Max 
+  * Mainboard (I used an USB to Serial Adapter; some of raspberries own contacts should also work): 
+    ```  
+    RX->TX
+    TX->RX
+    Ground->Ground
+    5V->5V
+    ```
+    (Sidenote: I connected 5V from Qidis Mainboard to the 5V on the USB-To-Serial-Adapter, but put a tape onto the USB 5V-Pin inside the USB plug to avoid powering the mainboard through the raspberry)
+
+*where to start?*
+  *  I for myself started with **prind** (docker compose based setup) on an Raspberry Pi OS and altered it to my wishes
+   but there are many additional hurdles if you're not used to docker so I would not recommend this to everybody... it's also not quirks free at the moment (have to restart the  klipper-container to reconnect to the printer because the serial device-mapping into the container will get lost)
    https://github.com/mkuf/prind
-  *  Never tried it myself, but would guess that **KIAUH** is probably the
-   best option.
-   it's often noted in posts all over the  web: *KIAUH - Klipper Installation And Update Helper*
+  *  Never tried it myself, but would guess that **KIAUH** is probably the best option.
+   it's often found in posts all over the  web: *KIAUH - Klipper Installation And Update Helper*
        https://github.com/th33xitus/kiauh 
 
 *  *how to I configure klipper etc.?*
-*  maybe use Funkton's unfortunately outdated config files and start
-   from there, I do not have ready ones yet
+    *  maybe use Funkton's unfortunately outdated config files and start from there
    https://discord.com/channels/686160672211730511/821928891491942451/903867198441918487  
+        *  **!!warning!! for X-Plus** as Funktons printer.cfg targets an X-Max,
+           some values are off 
+        Necessary changes to his print.cfg:
+        - X-Plus: for an X-Plus you have to adjust dimensions
+        - Pullys: probably you have to go with with different rotation_distance (Funkton has 17T pullys, Qidi's original are 16T, I myself have 20T):
+        
+        ```
+        [stepper_x]
+        ...
+        rotation_distance: 40 # 40 for 20T metallic pulleys; go with 32 for the original 16T pulleys and with 34 for 17T pullys (Sidenote: Funktons value for 17T: 33.984)
+        ....
+        position_endstop: 270
+        ...
+        position_max: 270
+        ...
+        
+        [stepper_y]
+        ...
+        rotation_distance: 40 # 40 for 20T metallic pulleys; go with 32 for the original 16T pulleys and with 34 for 17T pullys (Sidenote: Funktons value for 17T: 33.984)
+        ...
+        position_endstop: 200
+        ...
+        position_max: 200
+        ....
+        
+        [stepper_z]
+        ....
+        position_max: 210
+        # dont put a  position_endstop here!... doing Z-Leveling will attach the correct value at the end of printer.cfg, looks like this:  #*# position_endstop = 204.394
+        ....
+        ```
 
-*  **!!warning!!** after you can connect klipper to your klippered
-   firmware, be sure to do nothing else, but as a first thing follow
-   https://www.klipper3d.org/Config\_checks.html
-*  **!!warning!! for X-Plus** as Funktons printer.cfg targets an X-Max,
-   some values are off 
-Necessary changes to his print.cfg:
-- X-Plus: for an X-Plus you have to adjust dimensions
-- Pullys: probably you have to go with with different rotation_distance (Funkton has 17T pullys, Qidi's original are 16T, I myself have 20T):
-
-```
-[stepper_x]
-...
-rotation_distance: 40 # for 20T metallic pulleys; go with 32 for the original 16T pulleys and with 34 for 17T pullys (Sidenote: Funktons value fpr 17T: 33.984)
-....
-position_endstop: 270
-...
-position_max: 270
-...
-
-[stepper_y]
-...
-rotation_distance: 40 # for 20T metallic pulleys; go with 32 for the original 16T pulleys and with 34 for 17T pullys (Sidenote: Funktons value fpr 17T: 33.984)
-...
-position_endstop: 200
-...
-position_max: 200
-....
-
-[stepper_z]
-....
-position_max: 210
-# dont put a  position_endstop here!... doing Z-Leveling will attach the correct value at the end of printer.cfg, looks like this:  #*# position_endstop = 204.394
-....
-```
+    * use mine as a starting point (see github)
 
 -  *when am I done with chapter 0?*  
-   you are done with your klipper/moonraker/fluidd stack, if fluidd
-   shows one of the following two (but no other errors)
-```
+   you are done with your klipper/moonraker/fluidd stack, if fluidd shows one of the following two (but no other errors)
+    ```
        Printer is not ready
        The klippy host software is attempting to connect. Please
        retry in a few moments.
-```
+    ```
 
-which later on switches to 
+    which later on switches to 
 
-```
+    ```
        mcu 'mcu': Unable to connect
        Once the underlying issue is corrected, use the
        "FIRMWARE_RESTART" command to reset the firmware, reload the
        config, and restart the host software.
        Error configuring printer
-```
+    ```
+**!!warning!!** after you can connect klipper to your printer for the first time, make sure to do nothing else, but as a first thing check your printer limits are set to save values (so your not crashing your head into the frame) and follow https://www.klipper3d.org/Config\_checks.html
 
 # 1. Prepare the stuff necessary for flashing
 
@@ -134,24 +139,20 @@ which later on switches to
 *  Unscrew and remove the lower cover so you have access to the mainboard
 
 # 2. Connect the ST-Link to the printer
-
-* **Dual check you have shut down the printer (physical power off
-   button in the back)**
-* connect the pins, they are not in the same order but very good
-   "matchable"
-   (see https://discord.com/channels/686160672211730511/821928891491942451/838586898023841872)
-``` 
+* Dual check you have shut down the printer (physical power off button in the back)
+* Connect the pins, they are not in the same order but very good "matchable"  
+  (see https://discord.com/channels/686160672211730511/821928891491942451/838586898023841872)
+    ``` 
        ST-Link ------> Qidi Mainboard
        ==============================
        SWCLK   ------> SWCS
        SWDIO   ------> SWI
        GND     ------> GND
        3.3V    ------> 3V
-```
+    ```
 
 * Settings in STM32CubeProg (see
-   https://discord.com/channels/686160672211730511/821928891491942451/838635980272435221)
-
+   https://discord.com/channels/686160672211730511/821928891491942451/838635980272435221)  
   * Port: SWD
   * Frequency 8kHz): 4000
   * Mode: Under reset
@@ -160,7 +161,7 @@ which later on switches to
   * Shared Disabled
 
 * Click Button 'Connect' (top right corner) in STM32CubeProg
-  * case 1: you have the original Bootloader on the mainboard: it will
+* case 1: you have the original Bootloader on the mainboard: it will
    connect straight away
   * case 2: you have klipper or something else on the mainboard: it will
    not connect straight away, you have to
@@ -169,22 +170,16 @@ which later on switches to
     * click the Button 'Connect' (top right corner) in STM32CubeProg
     * release the reset-Button on the mainboard (still the on behind the
       usb and ethernet ports)
-* Now it should be Connected
+* Now it should be connected
 
 # 3. Backup complete original firmware (including bootloader)
-
 * execute chapter 2
 * address should be at 0x08000000
 * set size to 0x80000 (..which means 512K=whole flash size)
-* click Read in the upper right and then next to that the down arrow
-   and save as e.g. "InitialBackup.bin" and store multiple copies
-   everywhere :p
+* click Read in the upper right and then next to that the down arrow and save as e.g. "InitialBackup.bin" and store multiple copies everywhere :p
 * **DISCONNECT the cables from printer before switching it on again**
 
-*  FYI according to
-   https://www.st.com/en/microcontrollers-microprocessors/stm32f407-417.html
-   flash size should be 512K (I have read "STM32F407ZE" on my X-Plus
-   mainboards main chip)
+FYI according to https://www.st.com/en/microcontrollers-microprocessors/stm32f407-417.html flash size should be 512K (I have an "STM32F407ZE" on my X-Plus mainboards main chip)
 
 # 4. (optional) Restore complete original firmware (including bootloader)
 
@@ -202,7 +197,7 @@ which later on switches to
 * when doing ``make menuconfig`` follow what Funkton describes in his
    printer Config for FIRMWARE build, see excerpt of current version
    below.
-```CSharp
+    ```CSharp
        # This is a Klipper configuration for Qidi X-Max, with
        # V4.6 motherboard. By Funkton
        ## FIRMWARE BUILD
@@ -217,14 +212,12 @@ which later on switches to
    7. Set (PE0, !PG10) as GPIO pins to set at startup. PE0 keeps on the power module and !PG10 turns on the board LED
    8. Save changes and use make to build firmware.
    9. Connect ST-LINK to mainboard SWD header and flash firmware.bin directly into user memory at 0x8000000
-```
+    ```
 
 * Flash the produced 'klipper.bin' with STM32CubeProg to 0x8000000
    (exactly the same steps like chapter 4, Restoring)
 * sidenotes:
-  - I used the option USART1 as I connected an USB-to-serial-converter
-   Raspberry PI 3b+ to the usb of the raspberry and the serial side to
-   the mainboard.
+  - I used the option USART1 as I connected an USB-to-serial-converter Raspberry PI 3b+ to the usb of the raspberry and the serial side to the mainboard.
   - I used exactly "PE0,!PG10" (without apostrophes)
 
 # Appendix A - as a sidenote some observations regarding the klipper firmware installation
