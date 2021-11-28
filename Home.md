@@ -7,10 +7,10 @@ Links etc. where valid on 2021-11-17
 
 **summary**
 This documentation explains the most important steps to install Klipper
-(https://www.klipper3d.org/) in your Qidi Tech X-Plus or Qidi Tech X-Max
+(https://www.klipper3d.org/) on your Qidi Tech X-Plus or Qidi Tech X-Max.
+Currently you will have to flash klippers firmware via an ST-Link v2 (or similar).
 
 **what is missing**
-
 *  example config files for klipper (printer.cfg and some helpful
    predefined macros and start and end gcodes für Super Slicer and Cura)
 *  example config files for moonraker (moonraker.cfg)
@@ -99,35 +99,24 @@ position_max: 200
 position_max: 210
 # dont put a  position_endstop here!... doing Z-Leveling will attach the correct value at the end of printer.cfg, looks like this:  #*# position_endstop = 204.394
 ....
-
-
 ```
-   -  below [stepper\_x] position\_endstop and position\_max should each
-      be set to 270
-   -  below [stepper\_y] position\_endstop and position\_max should each
-      be set to 200
-   -  below [stepper\_z] position\_endstop and position\_max should each
-      be set to 200, maybe 205
-      (I had to set it a little higher, position\_max to 205 to be able to z-level which got position\_endstop to 204.396)
 
--  *when am I done with chapter 0?*
+-  *when am I done with chapter 0?*  
    you are done with your klipper/moonraker/fluidd stack, if fluidd
    shows one of the following two (but no other errors)
-   ::
-
-       ```text
+```text
        Printer is not ready
        The klippy host software is attempting to connect. Please
        retry in a few moments.
-       ```
+```
        which later on switches to 
-       ```
+```text
        mcu 'mcu': Unable to connect
        Once the underlying issue is corrected, use the
        "FIRMWARE_RESTART" command to reset the firmware, reload the
        config, and restart the host software.
        Error configuring printer
-       ```
+```
 
 # 1. Prepare the stuff necessary for flashing
 -------------------------------------------
