@@ -12,79 +12,67 @@ This documentation explains the most important steps to install Klipper
 
 **what is missing**
 
--  example config files for klipper (printer.cfg and some helpful
+*  example config files for klipper (printer.cfg and some helpful
    predefined macros and start and end gcodes für Super Slicer and Cura)
--  example config files for moonraker (moonraker.cfg)
--  maybe precompiled klipper.bin (if, it never will be updated)
--  my docker compose definitions (+ maybe a short introduction for those
+*  example config files for moonraker (moonraker.cfg)
+*  maybe precompiled klipper.bin (if, it never will be updated)
+*  my docker compose definitions (+ maybe a short introduction for those
    that want to go down the docker way)
--  my klipperScreen-Config (didn't see an easy way to put it into a
+*  my klipperScreen-Config (didn't see an easy way to put it into a
    docker container so installed it directly the the raspberry)
 
 **how to read this**
 
--  if you don't have a klipper stack running (or don't know what I mean
+*  if you don't have a klipper stack running (or don't know what I mean
    by that), start with that, which means you would start with chapter
    0, and after that 1, 2, 3, 5
--  if you already have a klipper stack runnning, do chapters 1, 2, 3, 5
--  if you want to go back to original qidi firmware, do chapter 4 with
+*  if you already have a klipper stack runnning, do chapters 1, 2, 3, 5
+*  if you want to go back to original qidi firmware, do chapter 4 with
    the firmware-backup from chapter 3.
 
-# 0. Install klipper/moonraker/fluidd on a fast enough Raspberry Pi
+# 0. Install klipper/moonraker/fluidd
 -----------------------------------------------------------------
 
 *why do I need  all this stuff?*
--  **klipper** connects to the klipper-firmware-part on the mainboard
-   ::
+*  **klipper** connects to the klipper-firmware-part on the mainboard
+    https://github.com/Klipper3d/klipper
 
-       https://github.com/Klipper3d/klipper
-
--  **moonraker** connects to klipper and publishes functions via web
+*  **moonraker** connects to klipper and publishes functions via web
    apis
-   ::
+    https://github.com/Arksine/moonraker
 
-       https://github.com/Arksine/moonraker
-
--  **fluidd** is a webclient that connects to moonraker and therefore
+*  **fluidd** is a webclient that connects to moonraker and therefore
    indirectly to klipper
-   ::
-
        (there are other clients, see KIAUH webpage e.g.)
        https://github.com/fluidd-core/fluidd
        sidenote: I tried mainsail and prefer fluidd which is said to be a fork of mainsail
 
--  connect the Raspberry Pi to the serial port on the Qidi X-Plus/X-Max
+*  connect the Raspberry Pi to the serial port on the Qidi X-Plus/X-Max
    Mainboard (I used an USB to Serial Adapter:
    rx->tx/tx->rx/ground->ground; the raspberries own contacts should
    also work)
--  *where to start?*
--  I for myself started with **prind** (docker compose based setup) on
+*  *where to start?*
+  *  I for myself started with **prind** (docker compose based setup) on
    an Raspberry Pi OS and altered it to my wishes
    but there are many additional hurdles if you're not used to docker so
    I would not recommend this to everybody...
    https://github.com/mkuf/prind
--  Never tried it myself, but would guess that **KIAUH** is probably the
+  *  Never tried it myself, but would guess that **KIAUH** is probably the
    best option.
-   ::
-
-       it's often noted in posts all over the  web: *KIAUH - Klipper Installation And Update Helper*
+   it's often noted in posts all over the  web: *KIAUH - Klipper Installation And Update Helper*
        https://github.com/th33xitus/kiauh 
 
--  *how to I configure klipper etc.?*
--  maybe use Funkton's unfortunately outdated config files and start
+*  *how to I configure klipper etc.?*
+*  maybe use Funkton's unfortunately outdated config files and start
    from there, I do not have ready ones yet
-   ::
+   https://discord.com/channels/686160672211730511/821928891491942451/903867198441918487  
 
-       https://discord.com/channels/686160672211730511/821928891491942451/903867198441918487  
-
--  **!!warning!!** after you can connect klipper to your klippered
+*  **!!warning!!** after you can connect klipper to your klippered
    firmware, be sure to do nothing else, but as a first thing follow
    https://www.klipper3d.org/Config\_checks.html
--  **!!warning!! for X-Plus** as Funktons printer.cfg targets an X-Max,
-   some values are off
-   ::
-
-Necessary changes to print.cfg:
+*  **!!warning!! for X-Plus** as Funktons printer.cfg targets an X-Max,
+   some values are off 
+Necessary changes to his print.cfg:
 - X-Plus: for an X-Plus you have to adjust dimensions
 - Pullys: probably you have to go with with different rotation_distance (Funkton has 17T pullys, Qidi's original are 16T, I myself have 20T):
 
@@ -244,39 +232,18 @@ position_max: 210
 
        # This is a Klipper configuration for Qidi X-Max, with
        # V4.6 motherboard. By Funkton
-
-   === FIRMWARE BUILD ===
-   ======================
+## = FIRMWARE BUILD
 
    1. Enable extra low-level configuration options checkbox
-   ========================================================
-
    2. Set MCU type to STMicroelectronics STM32
-   ===========================================
-
    3. Choose processor model STM32F407
-   ===================================
-
    4. Set No bootloader option
-   ===========================
-
    5. For serial connection Uncheck USB, and leave default serial settings, USART1.
-   ================================================================================
-
-   For USB option check box and leave defaults
-   ===========================================
-
+      For USB option check box and leave defaults
    6. For serial connection set Baud rate to 115200 (or adapter proferred). This value must match baud rate in printer.cfg file
-   ============================================================================================================================
-
    7. Set (PE0, !PG10) as GPIO pins to set at startup. PE0 keeps on the power module and !PG10 turns on the board LED
-   ==================================================================================================================
-
    8. Save changes and use make to build firmware.
-   ===============================================
-
    9. Connect ST-LINK to mainboard SWD header and flash firmware.bin directly into user memory at 0x8000000
-   ========================================================================================================
 
 - Flash the produced 'klipper.bin' with STM32CubeProg to 0x8000000
    (exactly the same steps like chapter 4, Restoring)
