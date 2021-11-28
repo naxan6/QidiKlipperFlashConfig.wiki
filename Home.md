@@ -1,4 +1,4 @@
-Klipper on Qidi X-Plus / X-Max
+# Klipper on Qidi X-Plus / X-Max
 ==============================
 
 Links etc. where valid on 2021-11-17
@@ -30,7 +30,7 @@ This documentation explains the most important steps to install Klipper
 -  if you want to go back to original qidi firmware, do chapter 4 with
    the firmware-backup from chapter 3.
 
-0. Install klipper/moonraker/fluidd on a fast enough Raspberry Pi
+# 0. Install klipper/moonraker/fluidd on a fast enough Raspberry Pi
 -----------------------------------------------------------------
 
 *why do I need  all this stuff?*
@@ -142,7 +142,7 @@ position_max: 210
        Error configuring printer
        ```
 
-1. Prepare the stuff necessary for flashing
+# 1. Prepare the stuff necessary for flashing
 -------------------------------------------
 
 -  Buy ST-Link V2, e.g. https://de.aliexpress.com/item/32792513237.html
@@ -159,7 +159,7 @@ position_max: 210
 -  Unscrew and remove the lower cover so you have access to the
    mainboard
 
-2. Connect the ST-Link to the printer
+# 2. Connect the ST-Link to the printer
 -------------------------------------
 
 #. **Dual check you have shut down the printer (physical power off
@@ -189,54 +189,54 @@ position_max: 210
 -  Reset mode: Hardware reset
 -  Shared Disabled
 
-#. Click Button 'Connect' (top right corner) in STM32CubeProg
+* Click Button 'Connect' (top right corner) in STM32CubeProg
 
 -  case 1: you have the original Bootloader on the mainboard: it will
    connect straight away
 -  case 2: you have klipper or something else on the mainboard: it will
    not connect straight away, you have to
 
-   #. press and hold the reset-Button on the mainboard (it's here behind
+   - press and hold the reset-Button on the mainboard (it's here behind
       the usb and ethernet ports)
-   #. click the Button 'Connect' (top right corner) in STM32CubeProg
-   #. release the reset-Button on the mainboard (still the on behind the
+   - click the Button 'Connect' (top right corner) in STM32CubeProg
+   - release the reset-Button on the mainboard (still the on behind the
       usb and ethernet ports)
 
-#. Now it should be Connected
+- Now it should be Connected
 
-3. Backup complete original firmware (including bootloader)
+# 3. Backup complete original firmware (including bootloader)
 -----------------------------------------------------------
 
-#. execute chapter 2
-#. address should be at 0x08000000
-#. set size to 0x80000 (..which means 512K=whole flash size)
-#. click Read in the upper right and then next to that the down arrow
+- execute chapter 2
+- address should be at 0x08000000
+- set size to 0x80000 (..which means 512K=whole flash size)
+- click Read in the upper right and then next to that the down arrow
    and save as e.g. "InitialBackup.bin" and store multiple copies
    everywhere :p
-#. **DISCONNECT the cables from printer before switching it on again**
+- **DISCONNECT the cables from printer before switching it on again**
 
 -  FYI according to
    https://www.st.com/en/microcontrollers-microprocessors/stm32f407-417.html
    flash size should be 512K (I have read "STM32F407ZE" on my X-Plus
    mainboards main chip)
 
-4. (optional) Restore complete original firmware (including bootloader)
+# 4. (optional) Restore complete original firmware (including bootloader)
 -----------------------------------------------------------------------
 
-#. execute chapter 2
-#. switch to "Download" (see
+- execute chapter 2
+- switch to "Download" (see
    https://discord.com/channels/686160672211730511/821928891491942451/838637467258060820)
-#. address should be at 0x08000000
-#. choose your previous "InitialBackup.bin"
-#. Click "Start Programming", wait until it's done
-#. Click Button 'Disconnect' (top right corner) in STM32CubeProg
-#. **DISCONNECT the cables from printer before switching it on again**
+- address should be at 0x08000000
+- choose your previous "InitialBackup.bin"
+- Click "Start Programming", wait until it's done
+- Click Button 'Disconnect' (top right corner) in STM32CubeProg
+- **DISCONNECT the cables from printer before switching it on again**
 
-5. Compile klipper.bin for your printer and flash it
+# 5. Compile klipper.bin for your printer and flash it
 ----------------------------------------------------
 
-#. follow https://www.klipper3d.org/Installation.html
-#. when doing ``make menuconfig`` follow what Funkton describes in his
+- follow https://www.klipper3d.org/Installation.html
+- when doing ``make menuconfig`` follow what Funkton describes in his
    printer Config for FIRMWARE build, see excerpt of current version
    below.
    \`\`\`CSharp
@@ -278,16 +278,15 @@ position_max: 210
    9. Connect ST-LINK to mainboard SWD header and flash firmware.bin directly into user memory at 0x8000000
    ========================================================================================================
 
-   \`\`\`
-#. Flash the produced 'klipper.bin' with STM32CubeProg to 0x8000000
+- Flash the produced 'klipper.bin' with STM32CubeProg to 0x8000000
    (exactly the same steps like chapter 4, Restoring)
-#. sidenotes:
-#. I used the option USART1 as I connected an USB-to-serial-converter
+- sidenotes:
+  - I used the option USART1 as I connected an USB-to-serial-converter
    Raspberry PI 3b+ to the usb of the raspberry and the serial side to
    the mainboard.
-#. I used exactly "PE0,!PG10" (without apostrophes)
+  - I used exactly "PE0,!PG10" (without apostrophes)
 
-Appendix A - as a sidenote some observations regarding the klipper firmware installation
+# Appendix A - as a sidenote some observations regarding the klipper firmware installation
 ----------------------------------------------------------------------------------------
 
 -  looked through the Device Memory Bytes...
