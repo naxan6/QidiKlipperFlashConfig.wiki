@@ -1,5 +1,4 @@
 # Klipper on Qidi X-Plus / X-Max
-==============================
 
 Links etc. where valid on 2021-11-17
 
@@ -232,7 +231,7 @@ position_max: 210
 
        # This is a Klipper configuration for Qidi X-Max, with
        # V4.6 motherboard. By Funkton
-## = FIRMWARE BUILD
+## FIRMWARE BUILD
 
    1. Enable extra low-level configuration options checkbox
    2. Set MCU type to STMicroelectronics STM32
