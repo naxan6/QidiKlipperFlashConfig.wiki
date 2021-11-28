@@ -104,13 +104,15 @@ position_max: 210
 -  *when am I done with chapter 0?*  
    you are done with your klipper/moonraker/fluidd stack, if fluidd
    shows one of the following two (but no other errors)
-```text
+```
        Printer is not ready
        The klippy host software is attempting to connect. Please
        retry in a few moments.
 ```
-       which later on switches to 
-```text
+
+which later on switches to 
+
+```
        mcu 'mcu': Unable to connect
        Once the underlying issue is corrected, use the
        "FIRMWARE_RESTART" command to reset the firmware, reload the
@@ -119,108 +121,91 @@ position_max: 210
 ```
 
 # 1. Prepare the stuff necessary for flashing
--------------------------------------------
 
--  Buy ST-Link V2, e.g. https://de.aliexpress.com/item/32792513237.html
--  Update ST-LinkV2 Firmware (is later on forced by STM32CubeProg)
+*  Buy an ST-Link V2, e.g. https://de.aliexpress.com/item/32792513237.html
+*  Update ST-LinkV2 Firmware (is later on forced by STM32CubeProg)
    Valid Link on 2021-11-17:
    https://www.st.com/content/st\_com/en/products/development-tools/software-development-tools/stm32-software-development-tools/stm32-programmers/stsw-link007.html#get-software
-   (you have to register with email and get an download link in your
-   inbox once)
--  Download STM32CubeProg
+   (you have to register with email and get an download link in your inbox once)
+*  Download STM32CubeProg
    https://www.st.com/content/st\_com/en/products/development-tools/software-development-tools/stm32-software-development-tools/stm32-programmers/stm32cubeprog.html#get-software
-   (you have to register with email and get an download link in your
-   inbox once)
--  **Shut down the printer (physical power off button in the back)**
--  Unscrew and remove the lower cover so you have access to the
-   mainboard
+   (you have to register with email and get an download link in your inbox once)
+*  **Shut down the printer (physical power off button in the back)**
+*  Unscrew and remove the lower cover so you have access to the mainboard
 
 # 2. Connect the ST-Link to the printer
--------------------------------------
 
-#. **Dual check you have shut down the printer (physical power off
+* **Dual check you have shut down the printer (physical power off
    button in the back)**
-#. connect the pins, they are not in the same order but very good
+* connect the pins, they are not in the same order but very good
    "matchable"
-   (see
-   https://discord.com/channels/686160672211730511/821928891491942451/838586898023841872)
-   ::
-
-       ``` 
+   (see https://discord.com/channels/686160672211730511/821928891491942451/838586898023841872)
+``` 
        ST-Link ------> Qidi Mainboard
        ==============================
        SWCLK   ------> SWCS
        SWDIO   ------> SWI
        GND     ------> GND
        3.3V    ------> 3V
-       ```
+```
 
-#. Settings in STM32CubeProg (see
+* Settings in STM32CubeProg (see
    https://discord.com/channels/686160672211730511/821928891491942451/838635980272435221)
 
--  Port: SWD
--  Frequency 8kHz): 4000
--  Mode: Under reset
--  Access: 0
--  Reset mode: Hardware reset
--  Shared Disabled
+  * Port: SWD
+  * Frequency 8kHz): 4000
+  * Mode: Under reset
+  * Access: 0
+  * Reset mode: Hardware reset
+  * Shared Disabled
 
 * Click Button 'Connect' (top right corner) in STM32CubeProg
-
--  case 1: you have the original Bootloader on the mainboard: it will
+  * case 1: you have the original Bootloader on the mainboard: it will
    connect straight away
--  case 2: you have klipper or something else on the mainboard: it will
+  * case 2: you have klipper or something else on the mainboard: it will
    not connect straight away, you have to
-
-   - press and hold the reset-Button on the mainboard (it's here behind
+    *  press and hold the reset-Button on the mainboard (it's here behind
       the usb and ethernet ports)
-   - click the Button 'Connect' (top right corner) in STM32CubeProg
-   - release the reset-Button on the mainboard (still the on behind the
+    * click the Button 'Connect' (top right corner) in STM32CubeProg
+    * release the reset-Button on the mainboard (still the on behind the
       usb and ethernet ports)
-
-- Now it should be Connected
+* Now it should be Connected
 
 # 3. Backup complete original firmware (including bootloader)
------------------------------------------------------------
 
-- execute chapter 2
-- address should be at 0x08000000
-- set size to 0x80000 (..which means 512K=whole flash size)
-- click Read in the upper right and then next to that the down arrow
+* execute chapter 2
+* address should be at 0x08000000
+* set size to 0x80000 (..which means 512K=whole flash size)
+* click Read in the upper right and then next to that the down arrow
    and save as e.g. "InitialBackup.bin" and store multiple copies
    everywhere :p
-- **DISCONNECT the cables from printer before switching it on again**
+* **DISCONNECT the cables from printer before switching it on again**
 
--  FYI according to
+*  FYI according to
    https://www.st.com/en/microcontrollers-microprocessors/stm32f407-417.html
    flash size should be 512K (I have read "STM32F407ZE" on my X-Plus
    mainboards main chip)
 
 # 4. (optional) Restore complete original firmware (including bootloader)
------------------------------------------------------------------------
 
-- execute chapter 2
-- switch to "Download" (see
-   https://discord.com/channels/686160672211730511/821928891491942451/838637467258060820)
-- address should be at 0x08000000
-- choose your previous "InitialBackup.bin"
-- Click "Start Programming", wait until it's done
-- Click Button 'Disconnect' (top right corner) in STM32CubeProg
-- **DISCONNECT the cables from printer before switching it on again**
+* execute chapter 2
+* switch to "Download" (see https://discord.com/channels/686160672211730511/821928891491942451/838637467258060820)
+* address should be at 0x08000000
+* choose your previous "InitialBackup.bin"
+* Click "Start Programming", wait until it's done
+* Click Button 'Disconnect' (top right corner) in STM32CubeProg
+* **DISCONNECT the cables from printer before switching it on again**
 
 # 5. Compile klipper.bin for your printer and flash it
-----------------------------------------------------
 
-- follow https://www.klipper3d.org/Installation.html
-- when doing ``make menuconfig`` follow what Funkton describes in his
+* follow https://www.klipper3d.org/Installation.html
+* when doing ``make menuconfig`` follow what Funkton describes in his
    printer Config for FIRMWARE build, see excerpt of current version
    below.
-   \`\`\`CSharp
-   ::
-
+```CSharp
        # This is a Klipper configuration for Qidi X-Max, with
        # V4.6 motherboard. By Funkton
-## FIRMWARE BUILD
+       ## FIRMWARE BUILD
 
    1. Enable extra low-level configuration options checkbox
    2. Set MCU type to STMicroelectronics STM32
@@ -232,10 +217,11 @@ position_max: 210
    7. Set (PE0, !PG10) as GPIO pins to set at startup. PE0 keeps on the power module and !PG10 turns on the board LED
    8. Save changes and use make to build firmware.
    9. Connect ST-LINK to mainboard SWD header and flash firmware.bin directly into user memory at 0x8000000
+```
 
-- Flash the produced 'klipper.bin' with STM32CubeProg to 0x8000000
+* Flash the produced 'klipper.bin' with STM32CubeProg to 0x8000000
    (exactly the same steps like chapter 4, Restoring)
-- sidenotes:
+* sidenotes:
   - I used the option USART1 as I connected an USB-to-serial-converter
    Raspberry PI 3b+ to the usb of the raspberry and the serial side to
    the mainboard.
@@ -243,28 +229,22 @@ position_max: 210
 
 # Appendix A - as a sidenote some observations regarding the klipper firmware installation
 ----------------------------------------------------------------------------------------
-
--  looked through the Device Memory Bytes...
-   ::
-
-       Start is at 0x08000000
-       there is a jump to FFF...FFF at 0x0800A970  maybe Bootloader itself has a size of 43.376 bytes / 42+k ???
-       there is a jump from FFF...FFF  0x08020000  maybe Bootloader ("reserved" or such ???) is 131.072 bytes / 128k ???
-       there is a jump to FFF...FFF at 0x08074000  maybe Qidi firmware is 344.064 bytes / 336k ???
-           matches the last isntalled firmware update which was actually 336k in size
-
--  compiling a firmware with 'make menuconfig'-bootloader offsets zero,
+*  looked through the Device Memory Bytes...
+  * Start is at 0x08000000
+  * there is a jump to FFF...FFF at 0x0800A970  maybe Bootloader itself has a size of 43.376 bytes / 42+k ???
+  * there is a jump from FFF...FFF  0x08020000  maybe Bootloader ("reserved" or such ???) is 131.072 bytes / 128k ???
+  * there is a jump to FFF...FFF at 0x08074000  maybe Qidi firmware is 344.064 bytes / 336k ???
+           this matches the last installed firmware update which was actually 336k in size
+*  compiling a firmware with 'make menuconfig'-bootloader offsets zero,
    128.5k and even straight 128k (manually added) each followed by
    conversion to an update.qd file and placing on an usb stick did not
    yield immediate success. It will install, as can be seen by
    inspecting the memory with STM32CubeProg, but does not work; maybe
    wrong entry point or such (effect: klipper can not connect)
--  script to convert a compiled klipper.bin to an update.qd, which the
+*  script to convert a compiled klipper.bin to an update.qd, which the
    original bootloader will write to flash on startup if placed on an
-   usb stick:
-   https://github.com/Klipper3d/klipper/blob/master/scripts/update\_chitu.py.
--  note: the flash of a specific file will only happen once (you hear a
+   usb stick: https://github.com/Klipper3d/klipper/blob/master/scripts/update\_chitu.py.
+*  note: the flash of a specific file will only happen once (you hear a
    single short deep beep) - even if bootloader itself is still present
    - the second time it will not beep and probably will do nothing.
-   Switch to another update.qd version and it will again work.
-
+   Switch to another update.qd version and it will work again.
