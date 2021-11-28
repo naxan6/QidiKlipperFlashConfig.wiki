@@ -126,22 +126,23 @@ Currently you will have to flash klippers firmware via an ST-Link v2 (or similar
 **!!warning!!** after you can connect klipper to your printer for the first time, make sure to do nothing else, but as a first thing check your printer limits are set to save values (so your not crashing your head into the frame) and follow https://www.klipper3d.org/Config\_checks.html
 
 # 1. Prepare the stuff necessary for flashing
-
 *  Buy an ST-Link V2, e.g. https://de.aliexpress.com/item/32792513237.html
 *  Update ST-LinkV2 Firmware (is later on forced by STM32CubeProg)
-   Valid Link on 2021-11-17:
-   https://www.st.com/content/st\_com/en/products/development-tools/software-development-tools/stm32-software-development-tools/stm32-programmers/stsw-link007.html#get-software
+   *  Valid Link on 2021-11-17:   
+      https://www.st.com/content/st\_com/en/products/development-tools/software-development-tools/stm32-software-development-tools/stm32-programmers/stsw-link007.html#get-software
    (you have to register with email and get an download link in your inbox once)
 *  Download STM32CubeProg
-   https://www.st.com/content/st\_com/en/products/development-tools/software-development-tools/stm32-software-development-tools/stm32-programmers/stm32cubeprog.html#get-software
+   * https://www.st.com/content/st\_com/en/products/development-tools/software-development-tools/stm32-software-development-tools/stm32-programmers/stm32cubeprog.html#get-software
    (you have to register with email and get an download link in your inbox once)
 *  **Shut down the printer (physical power off button in the back)**
 *  Unscrew and remove the lower cover so you have access to the mainboard
 
-# 2. Connect the ST-Link to the printer
-* Dual check you have shut down the printer (physical power off button in the back)
+
+# Connect the ST-Link to the printer
+*  Update ST-LinkV2 Firmware (it's forced by STM32CubeProg)
+* **Dual check you have shut down the printer (physical power off button in the back)**
 * Connect the pins, they are not in the same order but very good "matchable"  
-  (see https://discord.com/channels/686160672211730511/821928891491942451/838586898023841872)
+  * (see https://discord.com/channels/686160672211730511/821928891491942451/838586898023841872)
     ``` 
        ST-Link ------> Qidi Mainboard
        ==============================
@@ -150,19 +151,15 @@ Currently you will have to flash klippers firmware via an ST-Link v2 (or similar
        GND     ------> GND
        3.3V    ------> 3V
     ```
-
-* Settings in STM32CubeProg (see
-   https://discord.com/channels/686160672211730511/821928891491942451/838635980272435221)  
+* Settings in STM32CubeProg (see https://discord.com/channels/686160672211730511/821928891491942451/838635980272435221)  
   * Port: SWD
   * Frequency 8kHz): 4000
   * Mode: Under reset
   * Access: 0
   * Reset mode: Hardware reset
   * Shared Disabled
-
 * Click Button 'Connect' (top right corner) in STM32CubeProg
-* case 1: you have the original Bootloader on the mainboard: it will
-   connect straight away
+* case 1: you have the original Bootloader on the mainboard: it will connect straight away
   * case 2: you have klipper or something else on the mainboard: it will
    not connect straight away, you have to
     *  press and hold the reset-Button on the mainboard (it's here behind
@@ -206,8 +203,7 @@ FYI according to https://www.st.com/en/microcontrollers-microprocessors/stm32f40
    2. Set MCU type to STMicroelectronics STM32
    3. Choose processor model STM32F407
    4. Set No bootloader option
-   5. For serial connection Uncheck USB, and leave default serial settings, USART1.
-      For USB option check box and leave defaults
+   5. For serial connection Uncheck USB, and leave default serial settings, USART1. For USB option check box and leave defaults
    6. For serial connection set Baud rate to 115200 (or adapter proferred). This value must match baud rate in printer.cfg file
    7. Set (PE0, !PG10) as GPIO pins to set at startup. PE0 keeps on the power module and !PG10 turns on the board LED
    8. Save changes and use make to build firmware.
