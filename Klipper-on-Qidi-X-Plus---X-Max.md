@@ -72,8 +72,8 @@ Currently you will have to flash klippers firmware via an ST-Link v2 (or similar
 *  *how to I configure klipper etc.?*
     *  maybe use Funkton's unfortunately outdated config files and start from there
    https://discord.com/channels/686160672211730511/821928891491942451/903867198441918487  
-        *  **!!warning!! for X-Plus** as Funktons printer.cfg targets an X-Max,
-           some values are off 
+        *  **!!warning!! for X-Plus** some values are offm because Funktons printer.cfg targets an X-Max - and a modified one :p
+           
         Necessary changes to his print.cfg:
         - X-Plus: for an X-Plus you have to adjust dimensions
         - Pullys: probably you have to go with with different rotation_distance (Funkton has 17T pullys, Qidi's original are 16T, I myself have 20T):
