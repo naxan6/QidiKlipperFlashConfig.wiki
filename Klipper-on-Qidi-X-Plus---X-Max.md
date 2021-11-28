@@ -147,7 +147,7 @@ Currently you will have to flash klippers firmware via an ST-Link v2 (or similar
        ST-Link ------> Qidi Mainboard
        ==============================
        SWCLK   ------> SWCS
-       SWDIO   ------> SWI
+       SWDIO   ------> SWI7
        GND     ------> GND
        3.3V    ------> 3V
     ```
