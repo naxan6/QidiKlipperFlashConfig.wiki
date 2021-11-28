@@ -160,6 +160,7 @@ Currently you will have to flash klippers firmware via an ST-Link v2 (or similar
   * Access: 0
   * Reset mode: Hardware reset
   * Shared Disabled
+  * ![alt text](https://media.discordapp.net/attachments/821928891491942451/838635980248317992/ST-Link_config.png)
 * Click Button 'Connect' (top right corner) in STM32CubeProg
 * case 1: you have the original Bootloader on the mainboard: it will connect straight away
   * case 2: you have klipper or something else on the mainboard: it will
