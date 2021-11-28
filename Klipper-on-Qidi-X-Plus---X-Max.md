@@ -178,7 +178,7 @@ Currently you will have to flash klippers firmware via an ST-Link v2 (or similar
 
 FYI according to https://www.st.com/en/microcontrollers-microprocessors/stm32f407-417.html flash size should be 512K (I have an "STM32F407ZE" on my X-Plus mainboards main chip)
 
-# 4. (optional) Restore complete original firmware (including bootloader)
+# 4. (optional) Restore original firmware (including bootloader)
 
 * execute chapter 2
 * switch to "Download" (see https://discord.com/channels/686160672211730511/821928891491942451/838637467258060820)
